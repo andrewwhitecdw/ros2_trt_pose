@@ -24,7 +24,7 @@ import os
 def generate_launch_description():
     pkg_share = launch_ros.substitutions.FindPackageShare(package='ros2_trt_pose').find('ros2_trt_pose')
     print(pkg_share)
-    default_rviz_config_path = 'src/ros2_trt_pose/ros2_trt_pose/launch/pose_estimation.rviz'
+    default_rviz_config_path = os.path.join(pkg_share, 'launch', 'pose_estimation.rviz')
 
     trt_pose_node = Node(
             package="ros2_trt_pose",
