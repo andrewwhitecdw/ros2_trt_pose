@@ -409,10 +409,10 @@ class TRTPose(Node):
                                 marker_skeleton.points.append(self.add_point_to_marker(primary_msg.left_hip))
                                 marker_skeleton.points.append(self.add_point_to_marker(primary_msg.neck))
 
-                        self.publish_pose.publish(primary_msg)
-                        self.body_skeleton_pub.publish(marker_skeleton)
-                        self.body_joints_pub.publish(marker_joints)
+                self.publish_pose.publish(primary_msg)
+                self.body_skeleton_pub.publish(marker_skeleton)
+                self.body_joints_pub.publish(marker_joints)
 
                 self.get_logger().info("Published Message for Person ID:{}".format(primary_msg.person_id))
-        except:
-            pass
+        except Exception as e:
+            self.get_logger().error("Error parsing pose keypoints: {}".format(e))
