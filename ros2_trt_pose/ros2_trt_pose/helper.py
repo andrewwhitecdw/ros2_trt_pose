@@ -110,7 +110,7 @@ class TRTPose(Node):
         image_msg.height = image_np.shape[0]
         image_msg.width = image_np.shape[1]
         image_msg.encoding = 'bgr8'
-        image_msg.data = image_np.tostring()
+        image_msg.data = image_np.tobytes()
         image_msg.step = len(image_msg.data) // image_msg.height
         image_msg.header.frame_id = 'map'
         return image_msg
