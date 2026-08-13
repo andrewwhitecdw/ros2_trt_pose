@@ -17,7 +17,7 @@ In this repository, we build ros2 wrapper for [trt_pose](https://github.com/NVID
     - [Install Instructions](https://index.ros.org/doc/ros2/Installation/Eloquent/Linux-Development-Setup/) <br/>
 - trt_pose
     - [Dependencies for trt_pose](https://github.com/NVIDIA-AI-IOT/trt_pose#step-1---install-dependencies) <br/>
-    - [Install trt_pose] (https://github.com/NVIDIA-AI-IOT/trt_pose#step-2---install-trt_pose) <br/>
+    - [Install trt_pose](https://github.com/NVIDIA-AI-IOT/trt_pose#step-2---install-trt_pose) <br/>
 
 ## Build:
 - Clone repository under ros2 workspace <br/>
