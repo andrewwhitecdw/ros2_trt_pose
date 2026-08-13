@@ -39,7 +39,6 @@ class TRTPose(Node):
         self.model_weights = None
         self.width = 224
         self.height = 224
-        self.i = 0
         self.image = None
         self.model_trt = None
         self.annotated_image = None
@@ -47,8 +46,6 @@ class TRTPose(Node):
         self.peaks = None
         self.objects = None
         self.topology = None
-        self.xy_circles = []
-        self.p = None
         # ROS2 parameters
         self.declare_parameter('base_dir', '/home/ak-nv/trt_pose/tasks/human_pose') 
         # Based Dir should contain: model_file resnet/densenet, human_pose json file
