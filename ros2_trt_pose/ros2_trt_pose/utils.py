@@ -84,7 +84,6 @@ def load_model(base_dir, model_name, num_parts, num_links, model_weights):
     return model_trt, height, width
 
 def draw_objects(image, object_counts, objects, normalized_peaks, topology):
-    topology = topology
     height = image.shape[0]
     width = image.shape[1]
     count = int(object_counts[0])
