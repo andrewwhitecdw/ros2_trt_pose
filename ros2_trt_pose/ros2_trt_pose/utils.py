@@ -29,7 +29,6 @@ from torch2trt import TRTModule
 
 # Pre-process image message received from cam2image
 def preprocess(image, width, height):
-    global device
     mean = torch.Tensor([0.485, 0.456, 0.406]).cuda()
     std = torch.Tensor([0.229, 0.224, 0.225]).cuda()
     device = torch.device('cuda')
