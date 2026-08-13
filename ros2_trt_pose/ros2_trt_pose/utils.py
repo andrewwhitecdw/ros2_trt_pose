@@ -44,8 +44,10 @@ def load_params(base_dir, human_pose_json, model_name):
     hp_json_file = os.path.join(base_dir,human_pose_json)
     if model_name == 'resnet18':
         MODEL_WEIGHTS = 'resnet18_baseline_att_224x224_A_epoch_249.pth'
-    if model_name == 'densenet121':
+    elif model_name == 'densenet121':
         MODEL_WEIGHTS = 'densenet121_baseline_att_256x256_B_epoch_160.pth'
+    else:
+        raise ValueError(f"Unsupported model_name: {model_name!r}")
 
     model_weights = os.path.join(base_dir, MODEL_WEIGHTS)
 
@@ -66,12 +68,14 @@ def load_model(base_dir, model_name, num_parts, num_links, model_weights):
         MODEL_WEIGHTS = 'resnet18_baseline_att_224x224_A_epoch_249.pth'
         OPTIMIZED_MODEL = 'resnet18_baseline_att_224x224_A_epoch_249_trt.pth'
         height, width = 224,224
-    if model_name == 'densenet121':
+    elif model_name == 'densenet121':
         model = trt_pose.models.densenet121_baseline_att(num_parts, 2*num_links).cuda().eval()
         model.load_state_dict(torch.load(model_weights))
         MODEL_WEIGHTS = 'densenet121_baseline_att_256x256_B_epoch_160.pth'
         OPTIMIZED_MODEL = 'densenet121_baseline_att_256x256_B_epoch_160_trt.pth'
         height, width = 256,256
+    else:
+        raise ValueError(f"Unsupported model_name: {model_name!r}")
 
     model_file_path = os.path.join(base_dir, OPTIMIZED_MODEL)
     if not os.path.isfile(model_file_path):
